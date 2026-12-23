@@ -172,6 +172,7 @@ button:active{transform:translateY(1px)}
   <div class="foot">
     起局依拆补法：以节气交接时刻定局，以符头（甲己日）定上中下元，不置闰<br>
     时间为北京标准时间（东八区）· 23:00 后按次日日柱起局<br>
+    古法飞盘：九星九门无论阴阳皆顺飞 · 九神阳顺阴逆，阳遁用勾陈朱雀、阴遁用白虎玄武<br>
     浩然飞盘奇门遁甲 · 仅供研习参考
   </div>
 </div>
@@ -189,7 +190,9 @@ var DI_ZHI   = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌
 var QI_YI    = ["戊","己","庚","辛","壬","癸","丁","丙","乙"];
 var JIU_XING = ["天蓬","天芮","天冲","天辅","天禽","天心","天柱","天任","天英"];
 var BA_MEN   = ["休门","死门","伤门","杜门","中门","开门","惊门","生门","景门"];
-var JIU_SHEN = ["值符","螣蛇","太阴","六合","白虎","太常","玄武","九地","九天"];
+/* 九神：古法阳遁用勾陈、朱雀，阴遁用白虎、玄武（《奇门遁甲鸣法》） */
+var JIU_SHEN_YANG = ["值符","螣蛇","太阴","六合","勾陈","太常","朱雀","九地","九天"];
+var JIU_SHEN_YIN  = ["值符","螣蛇","太阴","六合","白虎","太常","玄武","九地","九天"];
 
 var PALACE_NAME = {1:"坎",2:"坤",3:"震",4:"巽",5:"中",6:"乾",7:"兑",8:"艮",9:"离"};
 var PALACE_DIR  = {1:"正北",2:"西南",3:"正东",4:"东南",5:"中央",6:"西北",7:"正西",8:"东北",9:"正南"};
@@ -345,9 +348,10 @@ function calcChart(t){
   var xunShouPalace = 0;
   for(var p2=1;p2<=9;p2++){ if(P[p2].diGan === dunGan){ xunShouPalace = p2; break; } }
 
-  /* 地盘神 */
+  /* 地盘神（阳顺阴逆；阳遁用勾陈朱雀，阴遁用白虎玄武） */
+  var SHEN_SEQ = isYang ? JIU_SHEN_YANG : JIU_SHEN_YIN;
   var shenPath = flyPath(xunShouPalace, isYang);
-  for(var i3=0;i3<9;i3++){ P[shenPath[i3]].diShen = JIU_SHEN[i3]; }
+  for(var i3=0;i3<9;i3++){ P[shenPath[i3]].diShen = SHEN_SEQ[i3]; }
 
   var zhiFuStar = JIU_XING[xunShouPalace - 1];
   var zhiShiDoor = BA_MEN[xunShouPalace - 1];
@@ -374,8 +378,8 @@ function calcChart(t){
   }
   var zhiFuPalace = hourGanPalace;
 
-  /* 九星 */
-  var starPath = flyPath(hourGanPalace, isYang);
+  /* 九星（古法：九星恒顺飞，不论阴阳遁，皆按 蓬芮冲辅禽心柱任英 顺飞九宫） */
+  var starPath = flyPath(hourGanPalace, true);
   var starSeq = rotLeft(JIU_XING, xunShouPalace - 1);
   for(var i5=0;i5<9;i5++){ P[starPath[i5]].star = starSeq[i5]; }
 
@@ -387,9 +391,9 @@ function calcChart(t){
     P[p5].tianGan = diMap[home] || "";
   }
 
-  /* 天盘神 */
+  /* 天盘神（阳顺阴逆；阳遁用勾陈朱雀，阴遁用白虎玄武） */
   var tianShenPath = flyPath(zhiFuPalace, isYang);
-  for(var i6=0;i6<9;i6++){ P[tianShenPath[i6]].tianShen = JIU_SHEN[i6]; }
+  for(var i6=0;i6<9;i6++){ P[tianShenPath[i6]].tianShen = SHEN_SEQ[i6]; }
 
   /* 十干克应 */
   for(var p6=1;p6<=9;p6++){
