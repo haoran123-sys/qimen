@@ -19,7 +19,9 @@ body{
   -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:720px;margin:0 auto;padding:26px 14px 0}
-h1{font-size:23px;letter-spacing:5px;font-weight:600;margin:0;text-align:center;line-height:1.4}
+h1{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;font-weight:500;font-size:26px;line-height:1.35;letter-spacing:5px;text-indent:5px;margin:0;text-align:center}
+h1 span{color:#B3261E}
+@media (max-width:360px){h1{font-size:22px;letter-spacing:3px;text-indent:3px}}
 .sub{margin:9px 0 0;font-size:11.5px;letter-spacing:3px;color:var(--muted);text-align:center}
 .rule{height:1px;background:var(--line2);margin:20px 0 0}
 
@@ -114,7 +116,6 @@ button:active{transform:translateY(1px)}
   .mrow{border-right:1px solid var(--line);padding-right:14px}
   .mrow:nth-child(2n){border-right:none;padding-right:0}
   .mrow.full{grid-column:1 / -1;border-right:none;padding-right:0}
-  h1{font-size:26px}
   .wrap{padding:32px 18px 0}
   .palace{min-height:166px}
   .t-shen{font-size:15.5px}
@@ -137,7 +138,7 @@ button:active{transform:translateY(1px)}
   .t-di{font-size:10.5px;bottom:22px}
   .gname{font-size:10px}
   .geju{font-size:9.5px}
-  h1{font-size:20px;letter-spacing:3px}
+  h1{font-size:22px;letter-spacing:3px;text-indent:3px}
 }
 
 /* ===== 界面优化：字号 / 操作栏 / 案例本 / 内联提示 ===== */
@@ -168,7 +169,7 @@ body.fs-xl .wrap{zoom:1.16}
 <body>
 
 <div class="wrap">
-  <h1>浩然飞盘奇门遁甲排盘</h1>
+  <h1>浩然飞盘<span>奇门遁甲</span>排盘</h1>
   <p class="sub">时家起局 · 拆补法定局 · 旬空标注</p>
   <div class="topbar"><div class="fsgroup" id="fsg" role="group" aria-label="字号"><span>字号</span><button data-fs="" class="on" type="button">标准</button><button data-fs="l" type="button">大</button><button data-fs="xl" type="button">特大</button></div></div>
   <div class="rule"></div>
