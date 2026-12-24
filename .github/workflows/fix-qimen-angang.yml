@@ -1,0 +1,63 @@
+name: Fix qimen anGan
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-qimen-angang.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Patch and commit
+        run: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old_leg = next(x for x in s.splitlines() if '暗干＝天值符' in x)
+          new_leg = '      <div class="lg"><span class="dot" style="background:#5A5A5A;border-radius:0"></span>暗干＝旬首宫起甲，阳顺阴逆飞布“甲乙丙丁戊己庚辛壬”（《奇门旨归》常法，癸不上盘）</div>'
+          s = s.replace(old_leg, new_leg)
+          s = s.replace('v2026.12.24b（暗干依《奇门旨归》法）', 'v2026.12.24c（暗干依《奇门旨归》常法）')
+          a = s.index('  /* 暗干（《奇门旨归》法）：')
+          b = s.index('  /* 九星（古法', a)
+          new_block = '''  /* 暗干（《奇门旨归》常法）：
+             从地盘直符宫（旬首宫）起甲，按阳顺阴逆飞布“甲乙丙丁戊己庚辛壬”九个天干，癸不上盘。
+             原书第245页“阴四局乙巳日甲申时”盘，坤二宫暗干为甲，可与此法互证。 */
+            var AN_GAN = "甲乙丙丁戊己庚辛壬";
+            var anPath = flyPath(xunShouPalace, isYang);
+            for(var i4b=0;i4b<9;i4b++){
+              P[anPath[i4b]].anGan = AN_GAN.charAt(i4b);
+            }
+
+          '''
+          s = s[:a] + new_block + s[b:]
+          p.write_text(s, encoding='utf-8')
+          r = Path('README.md')
+          rs = r.read_text(encoding='utf-8')
+          m = '## 暗干排法修订（v2026.12.24b · 依《奇门旨归》）'
+          if m in rs:
+              rs = rs.split(m)[0].rstrip() + '\n\n' + '''## 暗干排法（v2026.12.24c · 依《奇门旨归》常法）
+          - 从地盘直符宫（即旬首宫）起「甲」，按阳遁顺飞、阴遁逆飞，依次布「甲、乙、丙、丁、戊、己、庚、辛、壬」九个天干，癸不上盘
+          - 与《奇门旨归》卷三十八点校本第244—245页所述常法，及第245页「阴四局乙巳日甲申时」盘完全一致（坤二宫暗干为甲）
+          - 原书另有「时干为乙或丁」的变例（时干入中宫，阳顺阴逆飞布六仪三奇）；本工具默认用常法，不混入变例
+          - 其余飞盘规则未动：九星恒顺飞、九门（含中门）恒顺飞、九神阳顺阴逆、阳遁用勾陈朱雀／阴遁用白虎玄武
+          - 图例、点宫详情、复制摘要与白底图均同步使用新暗干
+          '''
+              r.write_text(rs, encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md
+          git commit -m "fix: 暗干改回《奇门旨归》常法（旬首宫起甲，阳顺阴逆）"
+          git push
+      - name: Remove one-off workflow
+        run: |
+          set -e
+          git rm .github/workflows/fix-qimen-angang.yml
+          git commit -m "chore: 移除一次性修复工作流"
+          git push
