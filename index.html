@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111111'/%3E%3Cg fill='%23FFFFFF'%3E%3Crect x='6' y='6' width='5.5' height='5.5'/%3E%3Crect x='13.25' y='6' width='5.5' height='5.5'/%3E%3Crect x='20.5' y='6' width='5.5' height='5.5'/%3E%3Crect x='6' y='13.25' width='5.5' height='5.5'/%3E%3Crect x='13.25' y='13.25' width='5.5' height='5.5'/%3E%3Crect x='20.5' y='13.25' width='5.5' height='5.5'/%3E%3Crect x='6' y='20.5' width='5.5' height='5.5'/%3E%3Crect x='13.25' y='20.5' width='5.5' height='5.5'/%3E%3Crect x='20.5' y='20.5' width='5.5' height='5.5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#FFFFFF; --ink:#161616; --ink2:#3D3D3D; --muted:#8C8C8C;
+  --bg:#FFFFFF; --ink:#161616; --ink2:#3D3D3D; --muted:#6F6F6F;
   --line:#E8E8E8; --line2:#CFCFCF; --soft:#FAFAFA;
 }
 *{box-sizing:border-box}
@@ -48,32 +48,47 @@ button:active{transform:translateY(1px)}
 .mk{flex:0 0 auto;font-size:11.5px;color:var(--muted);letter-spacing:2px;min-width:40px}
 .mv{flex:1 1 auto;font-size:14.5px;color:var(--ink);letter-spacing:.5px;line-height:1.55;min-width:0}
 .mv em{font-style:normal;font-weight:600;border-bottom:1px solid var(--ink)}
-.mv .ju{font-size:16px;font-weight:600;letter-spacing:2px}
+.mv .ju{font-size:19px;font-weight:700;letter-spacing:3px;color:#000;border-bottom:2px solid #000;padding-bottom:1px}
 
 /* ===== 九宫 ===== */
 .board{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2);border-left:1px solid var(--line2);margin-top:2px}
 .palace{
   font-family:"Songti SC","STSong","SimSun",serif;
   border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);
-  position:relative;min-height:132px;min-width:0;
+  position:relative;min-height:142px;min-width:0;
 }
 .palace.center{background:var(--soft)}
 .palace.is-kong{background:#FAFAFA}
 .palace.is-kong .gname{color:#6F6F6F;text-decoration:underline;text-underline-offset:2px}
 .phead{position:absolute;top:3px;left:7px;display:flex;align-items:center;gap:4px;max-width:calc(100% - 14px)}
-.gname{font-size:9.5px;color:#B8B8B8;letter-spacing:.5px;white-space:nowrap;line-height:1.3}
+.gname{font-size:11px;color:#6F6F6F;letter-spacing:.5px;white-space:nowrap;line-height:1.3}
 /* 神 / 星 / 天盘干 同一行，基线对齐，星严格居中 */
 .top{position:absolute;top:19px;left:7px;right:7px;display:flex;align-items:baseline}
 .t-shen{flex:0 0 34px;font-size:14.5px;font-weight:600;white-space:nowrap;line-height:1.25}
 .t-star{flex:1 1 auto;text-align:center;font-size:16px;font-weight:600;color:var(--ink2);line-height:1.25}
-.t-di{position:absolute;bottom:21px;left:7px;font-size:10.5px;color:var(--muted);white-space:nowrap;line-height:1.3}
-.gan-a{position:absolute;bottom:54px;left:7px;font-family:"Songti SC","STSong","SimSun",serif;font-size:15px;font-weight:600;line-height:1.2;color:#5A5A5A;letter-spacing:1px}
+.t-di{position:absolute;bottom:22px;left:7px;font-size:11.5px;color:#5F5F5F;white-space:nowrap;line-height:1.3}
+.gan-a{position:absolute;bottom:55px;left:7px;font-family:"Songti SC","STSong","SimSun",serif;font-size:16px;font-weight:600;line-height:1.2;color:#3D3D3D;letter-spacing:1px}
+.gan-a::before{content:"暗";font:400 9px/1 "PingFang SC","Hiragino Sans GB",sans-serif;color:#6F6F6F;margin-right:1px;vertical-align:2px;letter-spacing:0}
 .t-door{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);text-align:center;font-size:27px;font-weight:700;line-height:1.1;letter-spacing:1px}
 .gan-t{flex:0 0 34px;text-align:right;font-family:"Songti SC","STSong","SimSun",serif;font-size:19px;font-weight:700;line-height:1.15;color:var(--ink)}
-.gan-d{position:absolute;bottom:19.5px;right:7px;font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;font-weight:600;line-height:1.2;color:#9A9A9A}
-.geju{position:absolute;bottom:4px;left:2px;right:2px;text-align:center;font-size:9.5px;color:#B4B4B4;letter-spacing:.3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gan-d{position:absolute;bottom:19.5px;right:7px;font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;font-weight:600;line-height:1.2;color:#737373}
+.geju{position:absolute;bottom:3px;left:2px;right:2px;text-align:center;font-size:11px;color:#6E6E6E;letter-spacing:.2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{font-size:9.5px;letter-spacing:0;color:var(--muted);border:1px solid var(--line2);border-radius:2px;padding:0 2px;line-height:1.3}
 .tag.kong{color:#000;border-color:#000;font-weight:600;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.tag.warn{color:#B3261E;border-color:#B3261E;font-weight:600;letter-spacing:0;padding:0 3px;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.palace.sel{outline:2px solid #161616;outline-offset:-2px}
+.ptags{display:flex;align-items:center;gap:4px;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ptags .tm{color:#8a6d4b}
+.ptags .tk{color:#111;border-bottom:1px solid #111}
+.ptags .tw{color:#B3261E}
+.pinfo-hint{margin-top:10px;border:1px dashed var(--line2);background:var(--soft);padding:8px 12px;font-size:12.5px;color:var(--muted);letter-spacing:.3px;line-height:1.6;border-radius:3px}
+.pinfo{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);visibility:hidden;width:min(680px,100%);max-height:46vh;overflow:auto;margin:0;border:1px solid var(--line2);border-bottom:none;border-left:3px solid var(--ink);border-radius:10px 10px 0 0;background:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink2);line-height:1.85;letter-spacing:.3px;box-shadow:0 -8px 28px rgba(0,0,0,.16);z-index:30;transition:transform .2s ease,visibility .2s}
+.pinfo.on{transform:translate(-50%,0);visibility:visible}
+.pinfo b{color:var(--ink)}
+.pinfo .k{color:var(--muted);font-size:12px;letter-spacing:1px;margin-right:4px}
+.pinfo .w{color:#B3261E;font-weight:600}
+.pinfo-x{position:absolute;right:6px;top:4px;width:34px;height:34px;min-height:0;padding:0;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.pinfo-x:hover{background:none;border:0;color:var(--ink)}
 /* 四类要素着色 */
 .zf{color:#B3261E}
 .zs{color:#B3261E}
@@ -81,12 +96,12 @@ button:active{transform:translateY(1px)}
 .shigan{color:#A35832}
 
 /* ===== 图例 / 页脚 ===== */
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:11.5px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:12px;color:var(--ink2)}
 .lg{display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .dot.ring{border-radius:2px;border:1px solid #000;background:#fff}
 .legend.lc{margin-top:8px}
-.foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--muted);line-height:2}
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--muted);line-height:2}
 
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:rgba(22,22,22,.94);color:#fff;
@@ -101,7 +116,7 @@ button:active{transform:translateY(1px)}
   .mrow.full{grid-column:1 / -1;border-right:none;padding-right:0}
   h1{font-size:26px}
   .wrap{padding:32px 18px 0}
-  .palace{min-height:156px}
+  .palace{min-height:166px}
   .t-shen{font-size:15.5px}
   .top .t-shen,.top .gan-t{flex-basis:40px}
   .t-door{font-size:30px}
@@ -112,16 +127,42 @@ button:active{transform:translateY(1px)}
   .geju{font-size:10.5px}
 }
 @media (max-width:360px){
-  .palace{min-height:120px}
+  .palace{min-height:128px}
   .t-shen{font-size:13px}
   .t-star{font-size:13.5px}
   .t-door{font-size:24px}
   .gan-t{font-size:17px}
   .gan-d{font-size:15px}
-  .gan-a{font-size:13px;bottom:42px}
-  .geju{font-size:9px}
+  .gan-a{font-size:14px;bottom:45px}
+  .t-di{font-size:10.5px;bottom:22px}
+  .gname{font-size:10px}
+  .geju{font-size:9.5px}
   h1{font-size:20px;letter-spacing:3px}
 }
+
+/* ===== 界面优化：字号 / 操作栏 / 案例本 / 内联提示 ===== */
+.topbar{display:flex;justify-content:center;margin-top:10px}
+.fsgroup{display:flex;align-items:center;height:34px;border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.fsgroup span{padding:0 9px;font-size:11.5px;color:var(--muted);letter-spacing:1px}
+.fsgroup button{border:0;border-left:1px solid var(--line2);background:#fff;height:100%;min-height:0;padding:0 12px;font-size:12.5px;color:var(--ink2);letter-spacing:1px;border-radius:0}
+.fsgroup button.on{background:var(--ink);color:#fff}
+body.fs-l .wrap{zoom:1.08}
+body.fs-xl .wrap{zoom:1.16}
+.err{margin-top:10px;padding:8px 10px;border:1px solid #E7BDB7;background:#FDF6F5;color:#A32C22;font-size:12.5px;line-height:1.6;border-radius:3px}
+.actbar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actbar button{flex:1;min-width:98px;min-height:40px;border:1px solid var(--line2);background:#fff;border-radius:3px;font-size:13px;color:var(--ink);letter-spacing:1px;padding:0 8px}
+.actbar button.pri{border-color:var(--ink)}
+.hist{margin-top:10px;border:1px solid var(--line);border-radius:3px;padding:0 12px 4px}
+.hist summary{cursor:pointer;list-style:none;padding:10px 0;font-size:13px;color:var(--ink2);letter-spacing:1px}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary:after{content:"展开 ▾";float:right;color:var(--muted);font-size:11px}
+.hist[open] summary:after{content:"收起 ▴"}
+.hrow{display:flex;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:8px 0}
+.hrow .hm{flex:1;min-width:0;font-size:12px;line-height:1.5;color:var(--ink2)}
+.hrow .hm b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:.5px}
+.hrow button{border:1px solid var(--line2);background:#fff;font-size:11.5px;padding:4px 9px;border-radius:2px;color:var(--ink2);cursor:pointer;min-height:0}
+.hfoot{display:flex;gap:8px;padding:8px 0 4px;border-top:1px solid var(--line)}
+.hfoot button{flex:1;border:1px solid var(--line2);background:#fff;font-size:12px;padding:7px;border-radius:2px;color:var(--ink2);cursor:pointer;min-height:0}
 </style>
 </head>
 <body>
@@ -129,6 +170,7 @@ button:active{transform:translateY(1px)}
 <div class="wrap">
   <h1>浩然飞盘奇门遁甲排盘</h1>
   <p class="sub">时家起局 · 拆补法定局 · 旬空标注</p>
+  <div class="topbar"><div class="fsgroup" id="fsg" role="group" aria-label="字号"><span>字号</span><button data-fs="" class="on" type="button">标准</button><button data-fs="l" type="button">大</button><button data-fs="xl" type="button">特大</button></div></div>
   <div class="rule"></div>
 
   <div class="sec ctrl">
@@ -140,7 +182,19 @@ button:active{transform:translateY(1px)}
       <button class="btn-sm" id="prev">上一时辰</button>
       <button class="btn-sm" id="next">下一时辰</button>
     </div>
+    <div class="err" id="err" role="alert" hidden></div>
   </div>
+
+  <div class="actbar" id="actbar" hidden>
+    <button type="button" id="btnCopy" class="pri">复制摘要</button>
+    <button type="button" id="btnImg">存白底图</button>
+    <button type="button" id="btnSave">存入案例本</button>
+  </div>
+  <details class="hist" id="histBox" hidden>
+    <summary>案例本 <span id="histN"></span></summary>
+    <div id="histList"></div>
+    <div class="hfoot"><button type="button" id="histExp">导出全部（txt）</button><button type="button" id="histClear">清空</button></div>
+  </details>
 
   <div class="sec">
     <p class="sec-h">盘面信息</p>
@@ -152,32 +206,37 @@ button:active{transform:translateY(1px)}
     <div class="board" id="board"></div>
 
     <div class="legend">
-      <div class="lg"><span class="dot" style="background:#161616"></span>九神</div>
+      <div class="lg"><span class="dot" style="background:#161616"></span>九神（天盘九神：宫左上）</div>
+      <div class="lg"><span class="dot" style="background:#6E6E6E"></span>地盘神（暗九神：宫左下）</div>
       <div class="lg"><span class="dot" style="background:#6E6E6E"></span>九星（单字，天蓬→蓬）</div>
       <div class="lg"><span class="dot" style="background:#161616"></span>八门（单字，休门→休）</div>
       <div class="lg"><span class="dot" style="background:#161616;border-radius:0"></span>天盘干</div>
       <div class="lg"><span class="dot" style="background:#9A9A9A;border-radius:0"></span>地盘干</div>
-      <div class="lg"><span class="dot" style="background:#5A5A5A;border-radius:0"></span>暗干（门所带之干）</div>
+      <div class="lg"><span class="dot" style="background:#5A5A5A;border-radius:0"></span>暗干＝天值符宫地盘奇仪（平时即当令时干）入值使宫，三奇六仪阳顺阴逆飞布（《奇门旨归》法，伏吟按原书保留）</div>
       <div class="lg"><span class="dot ring"></span>空＝旬空（按时干取旬）</div>
       <div class="lg"><span class="dot" style="background:#fff;border:1px solid #CFCFCF"></span>马＝驿马</div>
+      <div class="lg"><span class="tag warn" style="display:inline-block">迫</span>门迫（门克宫）</div>
+      <div class="lg"><span class="tag warn" style="display:inline-block">刑</span>六仪击刑（戊3 己2 庚8 辛9 壬4 癸4）</div>
     </div>
     <div class="legend lc">
       <div class="lg"><span class="dot" style="background:#B3261E"></span>值符星 / 值使门</div>
       <div class="lg"><span class="dot" style="background:#1D4E89"></span>日干</div>
       <div class="lg"><span class="dot" style="background:#A35832"></span>时干</div>
-      <div class="lg">格局只书称呼</div>
+      <div class="lg">格局只书称呼（点宫看全称）</div>
     </div>
+    <div class="pinfo-hint" id="pinfoHint">点任一宫，底部会弹出该宫完整信息（神 · 星 · 门 · 天地盘干 · 暗干 · 格局全称），点 × 收起。</div>
   </div>
 
   <div class="foot">
     起局依拆补法：以节气交接时刻定局，以符头（甲己日）定上中下元，不置闰<br>
     时间为北京标准时间（东八区）· 23:00 后按次日日柱起局<br>
     古法飞盘：九星九门无论阴阳皆顺飞 · 九神阳顺阴逆，阳遁用勾陈朱雀、阴遁用白虎玄武<br>
-    浩然飞盘奇门遁甲 · 仅供研习参考
+    浩然飞盘奇门遁甲 · 仅供研习参考 · v2026.12.24b（暗干依《奇门旨归》法）
   </div>
 </div>
 
 <div class="toast" id="toast">已切换时间</div>
+<div class="pinfo" id="pinfo" aria-live="polite"></div>
 
 <script>
 /* @engine-start */
@@ -364,19 +423,24 @@ function calcChart(t){
   var doorSeq = rotLeft(BA_MEN, xunShouPalace - 1);
   for(var i4=0;i4<9;i4++){ P[doorPath[i4]].door = doorSeq[i4]; }
 
-  /* 暗干（人盘暗干）：八门所带之干，即该门本位宫的地盘三奇六仪。
-     依《奇门真授》“人盘内藏着玄微，名曰暗干；飞门内忽有庚到／奇到”之论。 */
-  for(var i4b=1;i4b<=9;i4b++){
-    var doorHome = BA_MEN.indexOf(P[i4b].door) + 1;
-    P[i4b].anGan = (doorHome >= 1 && doorHome <= 9) ? (P[doorHome].diGan || "") : "";
-  }
-
   /* 值符落宫：时干所在地盘宫（时干为甲则用旬首宫） */
   var hourGanPalace = xunShouPalace;
   if(hourGan !== "甲"){
     for(var p3=1;p3<=9;p3++){ if(P[p3].diGan === hourGan){ hourGanPalace = p3; break; } }
   }
   var zhiFuPalace = hourGanPalace;
+
+  /* 暗干（《奇门旨归》法）：
+     以天值符落宫的地盘奇仪为暗干头（平时即当令时干，六甲时取旬首所遁六仪），
+     将暗干头加在值使门落宫，再从暗干头起按三奇六仪（戊己庚辛壬癸丁丙乙）
+     阳遁顺飞、阴遁逆飞九宫；遇暗干伏吟仍按原书作伏吟看（不作求变入中）。 */
+  var anTou = P[zhiFuPalace].diGan || "";
+  var anStart = QI_YI.indexOf(anTou);
+  if(anStart < 0) anStart = 0;
+  var anPath = flyPath(zhiShiPalace, isYang);
+  for(var i4b=0;i4b<9;i4b++){
+    P[anPath[i4b]].anGan = QI_YI[(anStart + i4b) % 9];
+  }
 
   /* 九星（古法：九星恒顺飞，不论阴阳遁，皆按 蓬芮冲辅禽心柱任英 顺飞九宫） */
   var starPath = flyPath(hourGanPalace, true);
@@ -442,6 +506,9 @@ var el = {
 };
 var current = null;
 
+function showErr(m){ var e = document.getElementById("err"); if (!e) return; e.textContent = m; e.hidden = false; }
+function clearErr(){ var e = document.getElementById("err"); if (!e) return; e.hidden = true; e.textContent = ""; }
+
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function nowParts(){
   var d = new Date();
@@ -459,6 +526,7 @@ function mrow(k, v, cls){
 }
 
 function render(t){
+  clearErr();
   var ch = calcChart(t);
   current = {chart:ch, t:t};
 
@@ -481,12 +549,24 @@ function render(t){
   for(var i=0;i<BOARD_ORDER.length;i++){
     var p = BOARD_ORDER[i];
     var pc = ch.palaces[p];
-    var tags = "";
-    if(pc.ma)   tags += '<span class="tag">马</span>';
-    if(pc.kong) tags += '<span class="tag kong">空</span>';
     var starShort = pc.star.charAt(1), doorShort = pc.door.charAt(0);
+    /* 门迫：门五行克宫五行（中门例外）；击刑：天盘六仪落击刑宫 */
+    var MEN_WX = {"休":"水","生":"土","伤":"木","杜":"木","景":"火","死":"土","惊":"金","开":"金"};
+    var GONG_WX = {1:"水",2:"土",3:"木",4:"木",5:"土",6:"金",7:"金",8:"土",9:"火"};
+    var KE_WX = {"金":"木","木":"土","土":"水","水":"火","火":"金"};
+    var JIXING = {"戊":3,"己":2,"庚":8,"辛":9,"壬":4,"癸":4};
+    var menWx = MEN_WX[doorShort] || "";
+    var isPo = !!(menWx && GONG_WX[p] && KE_WX[menWx] === GONG_WX[p]);
+    var isXing = !!(JIXING[pc.tianGan] && JIXING[pc.tianGan] === p);
+    pc.po = isPo; pc.xing = isXing; pc.menWx = menWx; pc.gongWx = GONG_WX[p];
+    var tags = [];
+    if(pc.ma)   tags.push('<span class="tm" title="驿马">马</span>');
+    if(pc.kong) tags.push('<span class="tk" title="旬空">空</span>');
+    if(isPo)    tags.push('<span class="tw" title="门迫：' + pc.door + '（' + menWx + '）克' + pc.name + '宫（' + GONG_WX[p] + '）">迫</span>');
+    if(isXing)  tags.push('<span class="tw" title="六仪击刑：' + pc.tianGan + '落' + pc.name + p + '宫">刑</span>');
+    tags = tags.length ? '<span class="ptags">' + tags.join('') + '</span>' : '';
     cells.push(
-      '<div class="palace' + (p === 5 ? " center" : "") + (pc.kong ? " is-kong" : "") + '">' +
+      '<div class="palace' + (p === 5 ? " center" : "") + (pc.kong ? " is-kong" : "") + '" data-p="' + p + '">' +
         '<div class="phead"><span class="gname">' + pc.name + p + '</span>' + tags + '</div>' +
         '<div class="top">' +
           '<span class="t-shen">' + pc.tianShen + '</span>' +
@@ -502,7 +582,50 @@ function render(t){
     );
   }
   el.board.innerHTML = cells.join("");
+  showPalaceInfo(0);
+  var ab = document.getElementById("actbar"); if (ab) ab.hidden = false;
+  renderHist();
 }
+
+/* 点宫：显示该宫完整信息 */
+function showPalaceInfo(p){
+  var box = document.getElementById("pinfo");
+  if(!box) return;
+  if(!current){ return; }
+  var ch = current.chart;
+  if(!p){
+    var ss = document.querySelectorAll("#board .palace.sel");
+    for(var j=0;j<ss.length;j++) ss[j].classList.remove("sel");
+    box.classList.remove("on");
+    box.innerHTML = '';
+    return;
+  }
+  var pc = ch.palaces[p];
+  var ss2 = document.querySelectorAll("#board .palace");
+  for(var k=0;k<ss2.length;k++) ss2[k].classList.toggle("sel", ss2[k].getAttribute("data-p") === String(p));
+  function kv(k2, v){ return '<span class="k">' + k2 + '</span>' + (v || "—"); }
+  var flags = [];
+  if(pc.po) flags.push('<span class="w">门迫</span>（' + pc.door + ' ' + pc.menWx + ' 克 ' + pc.name + '宫 ' + pc.gongWx + '）');
+  if(pc.xing) flags.push('<span class="w">六仪击刑</span>（' + pc.tianGan + ' 落 ' + pc.name + p + ' 宫）');
+  if(pc.kong) flags.push('<b>空</b>（旬空）');
+  if(pc.ma) flags.push('<b>马</b>（驿马）');
+  box.innerHTML =
+    '<button type="button" class="pinfo-x" aria-label="收起">×</button>' +
+    '<b>' + pc.name + ' ' + p + ' 宫（' + PALACE_DIR[p] + '）</b>　' +
+    kv("九神", pc.tianShen) + '　' + kv("九星", pc.star) + '　' + kv("八门", pc.door) + '<br>' +
+    kv("天盘干", pc.tianGan) + '　' + kv("地盘干", pc.diGan) + '　' + kv("暗干", pc.anGan) + '　' + kv("地盘神", pc.diShen) + '<br>' +
+    kv("格局", pc.gejuKey + (pc.gejuName ? '（' + pc.gejuName + '）' : '')) +
+    (flags.length ? '<br>｜　' + flags.join('　') : '');
+  box.classList.add("on");
+}
+document.getElementById("pinfo").addEventListener("click", function(e){
+  if(e.target && e.target.classList && e.target.classList.contains("pinfo-x")) showPalaceInfo(0);
+});
+document.getElementById("board").addEventListener("click", function(e){
+  var c = e.target;
+  while(c && c !== this && !(c.classList && c.classList.contains("palace"))) c = c.parentNode;
+  if(c && c !== this) showPalaceInfo(+c.getAttribute("data-p"));
+});
 
 function showToast(msg){
   el.toast.textContent = msg;
@@ -512,7 +635,10 @@ function showToast(msg){
 }
 
 function go(){
-  var p = parseDT(el.dt.value);
+  var raw = el.dt.value;
+  var p = parseDT(raw);
+  if(raw && !p) showErr("时间格式有误，已按当前时间起局");
+  else clearErr();
   if(!p) p = nowParts();
   if(p.y < 1930) p = {y:1930, mo:1, d:1, h:0, mi:0, s:0};
   if(p.y > 2069) p = {y:2069, mo:12, d:31, h:23, mi:59, s:59};
@@ -542,8 +668,183 @@ document.getElementById("next").addEventListener("click", function(){
 el.dt.addEventListener("change", go);
 el.dt.addEventListener("keydown", function(e){ if(e.key === "Enter") go(); });
 
+
+/* ===================== 界面优化：字号 / 复制 / 存图 / 案例本 ===================== */
+var NL = String.fromCharCode(10);
+function setFs(v){
+  if(v !== "l" && v !== "xl") v = "";
+  document.body.classList.remove("fs-l", "fs-xl");
+  if(v) document.body.classList.add("fs-" + v);
+  try{ localStorage.setItem("HRQM_FS", v); }catch(e){}
+  var bs = document.getElementById("fsg").querySelectorAll("button");
+  for(var i=0;i<bs.length;i++) bs[i].className = (bs[i].getAttribute("data-fs") === v ? "on" : "");
+}
+function fallbackCopy(txt, done){
+  var ta = document.createElement("textarea");
+  ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+  var ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  if(ok) done(); else showErr("复制失败，请手动选择文字复制");
+}
+function copyText(txt, btn){
+  var done = function(){
+    if(!btn) return;
+    var o = btn.textContent; btn.textContent = "已复制";
+    setTimeout(function(){ btn.textContent = o; }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+  } else fallbackCopy(txt, done);
+}
+function downloadText(txt, fn){
+  var blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href = url; a.download = fn;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function qimenSummary(){
+  if(!current) return "";
+  var ch = current.chart, t = current.t;
+  var L = ["浩然飞盘奇门遁甲排盘",
+    "公历 " + t.y + "-" + pad(t.mo) + "-" + pad(t.d) + " " + pad(t.h) + ":" + pad(t.mi) + ":" + pad(t.s),
+    "四柱 " + ch.siZhu.join(" "),
+    "立局 " + ch.termName + " · " + ch.yuan + " · " + ch.yinYang + ch.ju + "局　符头 " + ch.futou,
+    "空亡 " + ch.xunName + "旬（" + ch.dunGan + "）" + ch.xunKong + "　值符 " + ch.zhiFuStar + "　值使 " + ch.zhiShiDoor];
+  for(var i=0;i<BOARD_ORDER.length;i++){
+    var p = BOARD_ORDER[i], pc = ch.palaces[p], fl = [];
+    if(pc.kong) fl.push("空");
+    if(pc.ma) fl.push("马");
+    if(pc.po) fl.push("门迫");
+    if(pc.xing) fl.push("击刑");
+    L.push(PALACE_NAME[p] + p + "宫：" + pc.tianShen + " " + pc.star + " " + pc.door +
+      " | 天" + pc.tianGan + " 地" + pc.diGan + " 暗" + (pc.anGan || "—") +
+      " | " + (pc.gejuName || pc.gejuKey || "") + (fl.length ? " [" + fl.join(" ") + "]" : ""));
+  }
+  return L.join(NL);
+}
+function saveQimenImage(btn){
+  if(!current){ showErr("请先起局再存图"); return; }
+  var old = btn ? btn.textContent : "";
+  if(btn) btn.textContent = "生成中…";
+  try{
+    var W = 720;
+    var css = document.querySelector("style").textContent.replace(/:root\s*\{/g, ".wrap{");
+    var src = document.querySelector(".wrap").cloneNode(true);
+    var kill = src.querySelectorAll(".ctrl,.topbar,.actbar,.hist,.pinfo-hint,.pinfo-hint,button");
+    for(var i=kill.length-1;i>=0;i--) kill[i].parentNode.removeChild(kill[i]);
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;left:-9999px;top:0;width:" + W + "px;background:#fff;padding:26px 28px 30px;box-sizing:border-box;";
+    box.innerHTML = "<style>" + css + "</style><div class=\"wrap\" style=\"zoom:1;max-width:none;margin:0;padding:0;width:auto\">" + src.innerHTML + "</div>";
+    document.body.appendChild(box);
+    var H = Math.ceil(box.getBoundingClientRect().height);
+    var inner = box.innerHTML.replace(/<br>/g, "<br/>");
+    document.body.removeChild(box);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '">' +
+      '<foreignObject x="0" y="0" width="100%" height="100%">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + W + 'px;height:' + H + 'px;background:#fff;padding:26px 28px 30px;box-sizing:border-box;font:15px/1.5 -apple-system,\'PingFang SC\',\'Hiragino Sans GB\',\'Microsoft YaHei\',sans-serif;color:#161616">' +
+      inner + '</div></foreignObject></svg>';
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var sc = 2, cv = document.createElement("canvas");
+        cv.width = W * sc; cv.height = H * sc;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+        ctx.scale(sc, sc); ctx.drawImage(img, 0, 0, W, H);
+        var url = cv.toDataURL("image/png");
+        var d = new Date();
+        var fn = "浩然奇门_" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes()) + ".png";
+        var a = document.createElement("a"); a.href = url; a.download = fn;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        window.__LAST_IMG = url;
+        if(btn){ btn.textContent = "已存图"; setTimeout(function(){ btn.textContent = old; }, 1500); }
+      }catch(e){ if(btn) btn.textContent = old; showErr("存图失败，可改用系统截图"); }
+    };
+    img.onerror = function(){ if(btn) btn.textContent = old; showErr("存图失败，可改用系统截图"); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }catch(e){ if(btn) btn.textContent = old; showErr("存图失败，可改用系统截图"); }
+}
+var HIST_KEY = "HRQM_HIST_V1";
+function histGet(){
+  try{ var a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; }
+  catch(e){ return []; }
+}
+function histPut(a){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(a)); }catch(e){} }
+function saveCase(){
+  if(!current){ showErr("请先起局"); return; }
+  var ch = current.chart, t = current.t, arr = histGet();
+  var rec = {
+    t: Date.now(),
+    title: ch.yinYang + ch.ju + "局 · " + ch.siZhu[2] + "日 " + ch.siZhu[3] + "时",
+    sub: t.y + "-" + pad(t.mo) + "-" + pad(t.d) + " " + pad(t.h) + ":" + pad(t.mi) + " · " + ch.termName + ch.yuan,
+    sum: qimenSummary(),
+    inp: el.dt.value
+  };
+  arr.unshift(rec); if(arr.length > 60) arr.length = 60;
+  histPut(arr); renderHist();
+  var btn = document.getElementById("btnSave"), o = btn.textContent;
+  btn.textContent = "已保存"; setTimeout(function(){ btn.textContent = o; }, 1500);
+}
+function renderHist(){
+  var arr = histGet(), box = document.getElementById("histBox"), list = document.getElementById("histList");
+  if(!box) return;
+  document.getElementById("histN").textContent = arr.length ? "（" + arr.length + "）" : "";
+  if(!arr.length){ box.hidden = true; list.innerHTML = ""; return; }
+  box.hidden = false;
+  list.innerHTML = arr.map(function(x, i){
+    var d = new Date(x.t);
+    return '<div class="hrow"><div class="hm"><b>' + x.title + '</b>' + x.sub + ' · 存于 ' +
+      (d.getMonth()+1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + '</div>' +
+      '<button type="button" data-act="load" data-i="' + i + '">载入</button>' +
+      '<button type="button" data-act="del" data-i="' + i + '">删</button></div>';
+  }).join("");
+}
+document.getElementById("histList").addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("button") : null;
+  if(!b) return;
+  var i = +b.getAttribute("data-i"), arr = histGet(), rec = arr[i];
+  if(!rec) return;
+  if(b.getAttribute("data-act") === "del"){ arr.splice(i,1); histPut(arr); renderHist(); return; }
+  if(b.getAttribute("data-act") === "load"){ el.dt.value = rec.inp; go(); window.scrollTo({top:0, behavior:"smooth"}); }
+});
+document.getElementById("histExp").addEventListener("click", function(){
+  var arr = histGet();
+  if(!arr.length){ showErr("案例本还是空的"); return; }
+  var txt = arr.map(function(x, i){
+    return "【" + (i+1) + "】" + x.title + "　" + x.sub + NL + (x.sum || "") + NL;
+  }).join(NL);
+  var d = new Date();
+  downloadText(txt, "浩然奇门案例本_" + d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + ".txt");
+});
+var clearArm = false;
+document.getElementById("histClear").addEventListener("click", function(){
+  if(!clearArm){
+    clearArm = true; this.textContent = "再点一次确认清空";
+    var self = this;
+    setTimeout(function(){ clearArm = false; self.textContent = "清空"; }, 2500);
+    return;
+  }
+  histPut([]); renderHist(); clearArm = false; this.textContent = "清空";
+});
+document.getElementById("btnCopy").addEventListener("click", function(){
+  if(!current){ showErr("请先起局"); return; }
+  copyText(qimenSummary(), this);
+});
+document.getElementById("btnImg").addEventListener("click", function(){ saveQimenImage(this); });
+document.getElementById("btnSave").addEventListener("click", saveCase);
+
 /* 首屏：当前时间 */
 (function init(){
+  var fsBtns = document.getElementById("fsg").querySelectorAll("button");
+  for(var f=0; f<fsBtns.length; f++){
+    fsBtns[f].addEventListener("click", function(){ setFs(this.getAttribute("data-fs")); });
+  }
+  var savedFs = "";
+  try{ savedFs = localStorage.getItem("HRQM_FS") || ""; }catch(e){}
+  setFs(savedFs);
   var p = nowParts();
   el.dt.value = toInput(p);
   render(p);
