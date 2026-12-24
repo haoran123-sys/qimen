@@ -204,34 +204,6 @@ body.fs-xl .wrap{zoom:1.16}
   <div class="sec">
     <p class="sec-h">九宫盘</p>
     <div class="board" id="board"></div>
-
-    <div class="legend">
-      <div class="lg"><span class="dot" style="background:#161616"></span>九神（天盘九神：宫左上）</div>
-      <div class="lg"><span class="dot" style="background:#6E6E6E"></span>地盘神（暗九神：宫左下）</div>
-      <div class="lg"><span class="dot" style="background:#6E6E6E"></span>九星（单字，天蓬→蓬）</div>
-      <div class="lg"><span class="dot" style="background:#161616"></span>八门（单字，休门→休）</div>
-      <div class="lg"><span class="dot" style="background:#161616;border-radius:0"></span>天盘干</div>
-      <div class="lg"><span class="dot" style="background:#9A9A9A;border-radius:0"></span>地盘干</div>
-      <div class="lg"><span class="dot" style="background:#5A5A5A;border-radius:0"></span>暗干＝旬首宫起甲，阳顺阴逆飞布“甲乙丙丁戊己庚辛壬”（《奇门旨归》常法，癸不上盘）</div>
-      <div class="lg"><span class="dot ring"></span>空＝旬空（按时干取旬）</div>
-      <div class="lg"><span class="dot" style="background:#fff;border:1px solid #CFCFCF"></span>马＝驿马</div>
-      <div class="lg"><span class="tag warn" style="display:inline-block">迫</span>门迫（门克宫）</div>
-      <div class="lg"><span class="tag warn" style="display:inline-block">刑</span>六仪击刑（戊3 己2 庚8 辛9 壬4 癸4）</div>
-    </div>
-    <div class="legend lc">
-      <div class="lg"><span class="dot" style="background:#B3261E"></span>值符星 / 值使门</div>
-      <div class="lg"><span class="dot" style="background:#1D4E89"></span>日干</div>
-      <div class="lg"><span class="dot" style="background:#A35832"></span>时干</div>
-      <div class="lg">格局只书称呼（点宫看全称）</div>
-    </div>
-    <div class="pinfo-hint" id="pinfoHint">点任一宫，底部会弹出该宫完整信息（神 · 星 · 门 · 天地盘干 · 暗干 · 格局全称），点 × 收起。</div>
-  </div>
-
-  <div class="foot">
-    起局依拆补法：以节气交接时刻定局，以符头（甲己日）定上中下元，不置闰<br>
-    时间为北京标准时间（东八区）· 23:00 后按次日日柱起局<br>
-    古法飞盘：九星九门无论阴阳皆顺飞 · 九神阳顺阴逆，阳遁用勾陈朱雀、阴遁用白虎玄武<br>
-    浩然飞盘奇门遁甲 · 仅供研习参考 · v2026.12.24c（暗干依《奇门旨归》常法）
   </div>
 </div>
 
@@ -430,13 +402,16 @@ function calcChart(t){
   }
   var zhiFuPalace = hourGanPalace;
 
-  /* 暗干（《奇门旨归》常法）：
-   从地盘直符宫（旬首宫）起甲，按阳顺阴逆飞布“甲乙丙丁戊己庚辛壬”九个天干，癸不上盘。
-   原书第245页“阴四局乙巳日甲申时”盘，坤二宫暗干为甲，可与此法互证。 */
-  var AN_GAN = "甲乙丙丁戊己庚辛壬";
-  var anPath = flyPath(xunShouPalace, isYang);
+  /* 暗干（《奇门旨归》法）：
+     以天值符落宫的地盘奇仪为暗干头（平时即当令时干，六甲时取旬首所遁六仪），
+     将暗干头加在值使门落宫，再从暗干头起按三奇六仪（戊己庚辛壬癸丁丙乙）
+     阳遁顺飞、阴遁逆飞九宫；遇暗干伏吟仍按原书作伏吟看（不作求变入中）。 */
+  var anTou = P[zhiFuPalace].diGan || "";
+  var anStart = QI_YI.indexOf(anTou);
+  if(anStart < 0) anStart = 0;
+  var anPath = flyPath(zhiShiPalace, isYang);
   for(var i4b=0;i4b<9;i4b++){
-    P[anPath[i4b]].anGan = AN_GAN.charAt(i4b);
+    P[anPath[i4b]].anGan = QI_YI[(anStart + i4b) % 9];
   }
 
   /* 九星（古法：九星恒顺飞，不论阴阳遁，皆按 蓬芮冲辅禽心柱任英 顺飞九宫） */
