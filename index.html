@@ -403,16 +403,13 @@ function calcChart(t){
   }
   var zhiFuPalace = hourGanPalace;
 
-  /* 暗干（《奇门旨归》法）：
-     以天值符落宫的地盘奇仪为暗干头（平时即当令时干，六甲时取旬首所遁六仪），
-     将暗干头加在值使门落宫，再从暗干头起按三奇六仪（戊己庚辛壬癸丁丙乙）
-     阳遁顺飞、阴遁逆飞九宫；遇暗干伏吟仍按原书作伏吟看（不作求变入中）。 */
-  var anTou = P[zhiFuPalace].diGan || "";
-  var anStart = QI_YI.indexOf(anTou);
-  if(anStart < 0) anStart = 0;
-  var anPath = flyPath(zhiShiPalace, isYang);
+  /* 暗干（《奇门旨归》常法 · 九干无癸）：
+     从地盘直符宫（旬首宫）起「甲」，按「甲乙丙丁戊己庚辛壬」九干阳顺阴逆飞布九宫；
+     「癸」不上盘，回旬首宫与甲同宫伏藏。原书第245页“阴四局乙巳日甲申时”盘，坤二宫暗干为甲。 */
+  var AN_GAN = "甲乙丙丁戊己庚辛壬";
+  var anPath = flyPath(xunShouPalace, isYang);
   for(var i4b=0;i4b<9;i4b++){
-    P[anPath[i4b]].anGan = QI_YI[(anStart + i4b) % 9];
+    P[anPath[i4b]].anGan = AN_GAN.charAt(i4b);
   }
 
   /* 九星（古法：九星恒顺飞，不论阴阳遁，皆按 蓬芮冲辅禽心柱任英 顺飞九宫） */
